@@ -26,58 +26,114 @@ sap.ui.define([
         formatter: formatter,
 
         onInit: function () {
-            console.log("Overview Controller Loaded");
 
-            this._updateStatistics();
-        },
+    console.log("Overview Controller Loaded");
+
+    // Get tasks model
+    const oTasksModel = this.getOwnerComponent()
+        .getModel("tasks");
+
+    // Create statistics model
+    const oStatsModel = new JSONModel({
+        open: 0,
+        done: 0,
+        dueThisWeek: 0
+    });
+
+    this.getView().setModel(
+        oStatsModel,
+        "stats"
+    );
+
+    if (!oTasksModel) {
+        console.error("Tasks model not found");
+        return;
+    }
+
+    // Update statistics when JSON loading completes
+    oTasksModel.attachRequestCompleted(() => {
+        this._updateStatistics();
+    });
+
+    // Update immediately if data is already available
+    this._updateStatistics();
+},
 
         _updateStatistics: function () {
 
-            const aTasks =
-                this.getOwnerComponent()
-                    .getModel("tasks")
-                    .getProperty("/tasks");
+    const oTasksModel = this.getOwnerComponent()
+        .getModel("tasks");
 
-            const iOpen =
-                aTasks.filter(
-                    o => o.status === "Open"
-                ).length;
+    if (!oTasksModel) {
+        console.error("Tasks model unavailable");
+        return;
+    }
 
-            const iDone =
-                aTasks.filter(
-                    o => o.status === "Done"
-                ).length;
+    // Read tasks
+    const aTasks = oTasksModel.getProperty("/tasks");
 
-            const oToday = new Date();
+    // Prevent errors before JSON finishes loading
+    if (!Array.isArray(aTasks)) {
+        console.log("Waiting for tasks data...");
+        return;
+    }
 
-            const oWeekEnd = new Date();
-            oWeekEnd.setDate(oToday.getDate() + 7);
+    // Count Open tasks
+    const iOpen = aTasks.filter(
+        task => task.status === "Open"
+    ).length;
 
-            const iDueThisWeek =
-                aTasks.filter(function (oTask) {
+    // Count Done tasks
+    const iDone = aTasks.filter(
+        task => task.status === "Done"
+    ).length;
 
-                    const oDue =
-                        new Date(oTask.dueDate);
+    // Calculate due dates
+    const oToday = new Date();
 
-                    return (
-                        oDue >= oToday &&
-                        oDue <= oWeekEnd
-                    );
+    oToday.setHours(0, 0, 0, 0);
 
-                }).length;
+    const oWeekEnd = new Date(oToday);
 
-            const oStatsModel =
-                new JSONModel({
-                    open: iOpen,
-                    done: iDone,
-                    dueThisWeek: iDueThisWeek
-                });
+    oWeekEnd.setDate(
+        oWeekEnd.getDate() + 7
+    );
 
-            this.getView().setModel(
-                oStatsModel,
-                "stats"
-            );
-        },
+    // Count tasks due within the next 7 days
+    const iDueThisWeek = aTasks.filter(function (task) {
+
+        if (!task.dueDate) {
+            return false;
+        }
+
+        const oDue = new Date(task.dueDate);
+
+        return (
+            !isNaN(oDue.getTime()) &&
+            oDue >= oToday &&
+            oDue <= oWeekEnd
+        );
+
+    }).length;
+
+    // Update statistics model
+    const oStatsModel = this.getView()
+        .getModel("stats");
+
+    oStatsModel.setData({
+        open: iOpen,
+        done: iDone,
+        dueThisWeek: iDueThisWeek
+    });
+
+    console.log("Tasks loaded:", aTasks.length);
+
+    console.log("Statistics updated:", {
+        open: iOpen,
+        done: iDone,
+        dueThisWeek: iDueThisWeek
+    });
+},
 
         /* ==========================================================
            SEARCH & FILTERS

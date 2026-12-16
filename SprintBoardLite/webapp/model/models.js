@@ -1,24 +1,35 @@
 sap.ui.define([
     "sap/ui/model/json/JSONModel",
     "sap/ui/Device"
-], 
-function (JSONModel, Device) {
+], function (JSONModel, Device) {
     "use strict";
 
     return {
-        /**
-         * Provides runtime information for the device the UI5 app is running on as a JSONModel.
-         * @returns {sap.ui.model.json.JSONModel} The device model.
-         */
+
         createDeviceModel: function () {
+
             var oModel = new JSONModel(Device);
+
             oModel.setDefaultBindingMode("OneWay");
+
             return oModel;
         },
 
-         createTasksModel: function () {
-            return new JSONModel("model/tasks.json");
-        }
-    };
+        createTasksModel: function () {
 
+            // Resolve the JSON path using the UI5 namespace
+            var sUrl = sap.ui.require.toUrl(
+                "SprintBoardLite/model/tasks.json"
+            );
+
+            // Create an empty JSON model
+            var oModel = new JSONModel();
+
+            // Load task data asynchronously
+            oModel.loadData(sUrl);
+
+            return oModel;
+        }
+
+    };
 });

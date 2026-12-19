@@ -1085,6 +1085,8 @@
     border-radius: 8px !important;
     min-height: 2.5rem !important;
     font-weight: 600 !important;
+    justify-content: center;
+    align-items: center;
 }
 
 /* =====================================
@@ -1184,6 +1186,7 @@
     justify-content: flex-start !important;
     padding: 0 0.85rem !important;
     font-weight: 600 !important;
+    align-items: center;
 }
 
 /* GREEN */

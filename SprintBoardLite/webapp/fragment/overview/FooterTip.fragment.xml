@@ -1,0 +1,40 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <HBox
+        class="footerTip"
+        alignItems="Center"
+        justifyContent="SpaceBetween"
+        wrap="Wrap">
+
+        <HBox
+            alignItems="Center"
+            class="footerTipContent">
+
+            <core:Icon
+                src="sap-icon://lightbulb"
+                size="1.1rem"
+                class="footerTipIcon" />
+
+            <VBox class="footerTipText">
+                <Text
+                    text="Quick Tip"
+                    class="footerTipTitle" />
+
+                <Text
+                    text="Select any task to view its details and manage progress."
+                    class="footerTipDescription" />
+            </VBox>
+
+        </HBox>
+
+        <ObjectStatus
+            text="SprintBoard Lite"
+            icon="sap-icon://task"
+            state="Information"
+            class="footerBrand" />
+
+    </HBox>
+
+</core:FragmentDefinition>

@@ -1,0 +1,57 @@
+
+/* ==============================
+   Footer Tip Component
+================================ */
+
+.footerTip {
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 18px;
+    background: linear-gradient(135deg, #f5f9ff, #eef5ff);
+    border: 1px solid #dce8f8;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.footerTipContent {
+    gap: 12px;
+}
+
+.footerTipIcon {
+    color: #1675d1;
+    background-color: #e0edff;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.footerTipText {
+    gap: 3px;
+}
+
+.footerTipTitle {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #174a7e;
+}
+
+.footerTipDescription {
+    font-size: 0.8rem;
+    color: #536579;
+}
+
+.footerBrand {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Responsive Footer */
+@media (max-width: 600px) {
+    .footerTip {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .footerTipDescription {
+        font-size: 0.75rem;
+    }
+}

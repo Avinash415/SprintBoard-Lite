@@ -3,24 +3,13 @@ sap.ui.define(
     "sap/ui/core/mvc/Controller",
     "sap/ui/core/Fragment",
     "sap/ui/model/json/JSONModel",
-    "sap/ui/model/Filter",
-    "sap/ui/model/FilterOperator",
-    "sap/ui/model/Sorter",
     "sap/m/MessageBox",
     "sap/m/MessageToast",
     "SprintBoardLite/model/formatter",
+    "SprintBoardLite/service/TaskService",
   ],
-  function (
-    Controller,
-    Fragment,
-    JSONModel,
-    Filter,
-    FilterOperator,
-    Sorter,
-    MessageBox,
-    MessageToast,
-    formatter,
-  ) {
+  function (Controller, Fragment, JSONModel, MessageBox, MessageToast, formatter, TaskService,) 
+  {
     "use strict";
 
     return Controller.extend("SprintBoardLite.controller.Overview", {
@@ -89,56 +78,17 @@ sap.ui.define(
 
         const aTasks = oTasksModel.getProperty("/tasks");
 
-        // Wait until task data is available.
         if (!Array.isArray(aTasks)) {
           console.log("Waiting for tasks data...");
           return;
         }
 
-        // Count open and completed tasks.
-        const iOpen = aTasks.filter(function (oTask) {
-          return oTask.status === "Open";
-        }).length;
+        const oStatistics = TaskService.calculateStatistics(aTasks);
 
-        const iDone = aTasks.filter(function (oTask) {
-          return oTask.status === "Done";
-        }).length;
-
-        // Calculate the next seven days.
-        const oToday = new Date();
-        oToday.setHours(0, 0, 0, 0);
-
-        const oWeekEnd = new Date(oToday);
-        oWeekEnd.setDate(oWeekEnd.getDate() + 7);
-
-        const iDueThisWeek = aTasks.filter(function (oTask) {
-          if (!oTask.dueDate) {
-            return false;
-          }
-
-          const oDueDate = new Date(oTask.dueDate);
-
-          return (
-            !isNaN(oDueDate.getTime()) &&
-            oDueDate >= oToday &&
-            oDueDate <= oWeekEnd
-          );
-        }).length;
-
-        // Update statistics model.
-        this.getView().getModel("stats").setData({
-          open: iOpen,
-          done: iDone,
-          dueThisWeek: iDueThisWeek,
-        });
+        this.getView().getModel("stats").setData(oStatistics);
 
         console.log("Tasks loaded:", aTasks.length);
-
-        console.log("Statistics updated:", {
-          open: iOpen,
-          done: iDone,
-          dueThisWeek: iDueThisWeek,
-        });
+        console.log("Statistics updated:", oStatistics);
       },
 
       onSearch: function () {
@@ -148,33 +98,6 @@ sap.ui.define(
       onFilterChange: function () {
         this._applyFilters();
       },
-
-      // _applyFilters: function () {
-      //   const oBinding = this.byId("taskTable").getBinding("items");
-
-      //   const sSearch = this.byId("searchField").getValue();
-      //   const sStatus = this.byId("statusFilter").getSelectedKey();
-      //   const sCategory = this.byId("categoryFilter").getSelectedKey();
-
-      //   const aFilters = [];
-
-      //   // Search by task title.
-      //   if (sSearch) {
-      //     aFilters.push(new Filter("title", FilterOperator.Contains, sSearch));
-      //   }
-
-      //   // Filter by status.
-      //   if (sStatus) {
-      //     aFilters.push(new Filter("status", FilterOperator.EQ, sStatus));
-      //   }
-
-      //   // Filter by category.
-      //   if (sCategory) {
-      //     aFilters.push(new Filter("category", FilterOperator.EQ, sCategory));
-      //   }
-
-      //   oBinding.filter(aFilters);
-      // },
 
       _applyFilters: function () {
         this.getView().getModel("page").setProperty("/currentPage", 1);
@@ -196,30 +119,22 @@ sap.ui.define(
           .getValue()
           .trim()
           .toLowerCase();
+
         const sStatus = this.byId("statusFilter").getSelectedKey();
         const sCategory = this.byId("categoryFilter").getSelectedKey();
 
-        // Apply filters.
-        let aFilteredTasks = aTasks.filter(function (oTask) {
-          const bMatchesSearch = oTask.title.toLowerCase().includes(sSearch);
-          const bMatchesStatus = !sStatus || oTask.status === sStatus;
-          const bMatchesCategory = !sCategory || oTask.category === sCategory;
+        // Filter tasks.
+        let aFilteredTasks = TaskService.filterTasks(
+          aTasks,
+          sSearch,
+          sStatus,
+          sCategory,
+        );
 
-          return bMatchesSearch && bMatchesStatus && bMatchesCategory;
-        });
+        // Apply sorting.
+        aFilteredTasks = TaskService.sortTasks(aFilteredTasks, this._sortMode);
 
-        // Apply sorting or grouping.
-        if (this._sortMode === "dueDate") {
-          aFilteredTasks.sort(function (a, b) {
-            return a.dueDate.localeCompare(b.dueDate);
-          });
-        } else if (this._sortMode === "category") {
-          aFilteredTasks.sort(function (a, b) {
-            return a.category.localeCompare(b.category);
-          });
-        }
-
-        // Calculate pagination.
+        // Read page size.
         const sSelectedSize = this.byId("pageSizeSelect").getSelectedKey();
 
         const iPageSize =
@@ -227,30 +142,17 @@ sap.ui.define(
             ? Math.max(aFilteredTasks.length, 1)
             : Number(sSelectedSize);
 
-        const iTotalTasks = aFilteredTasks.length;
-        const iTotalPages = Math.max(1, Math.ceil(iTotalTasks / iPageSize));
+        const iCurrentPage = oPageModel.getProperty("/currentPage");
 
-        let iCurrentPage = oPageModel.getProperty("/currentPage");
-
-        // Keep the current page within valid limits.
-        iCurrentPage = Math.min(Math.max(iCurrentPage, 1), iTotalPages);
-
-        const iStartIndex = (iCurrentPage - 1) * iPageSize;
-        const aVisibleTasks = aFilteredTasks.slice(
-          iStartIndex,
-          iStartIndex + iPageSize,
+        // Calculate pagination.
+        const oPagination = TaskService.paginateTasks(
+          aFilteredTasks,
+          iPageSize,
+          iCurrentPage,
         );
 
-        // Update pagination model.
-        oPageModel.setData({
-          tasks: aVisibleTasks,
-          pageSize: iPageSize,
-          currentPage: iCurrentPage,
-          totalPages: iTotalPages,
-          totalTasks: iTotalTasks,
-          startItem: iTotalTasks === 0 ? 0 : iStartIndex + 1,
-          endItem: Math.min(iStartIndex + iPageSize, iTotalTasks),
-        });
+        // Update page model.
+        oPageModel.setData(oPagination);
       },
 
       onPageSizeChange: function () {
@@ -348,87 +250,40 @@ sap.ui.define(
         this._oDialog.open();
       },
 
-      _validateTask: function () {
+      onSaveTask: function () {
         const oDialogModel = this._oDialog.getModel("dialog");
 
-        const sTitle = oDialogModel.getProperty("/title");
+        const oTaskData = {
+          id: oDialogModel.getProperty("/id"),
+          title: oDialogModel.getProperty("/title"),
+          category: oDialogModel.getProperty("/category"),
+          priorityIndex: oDialogModel.getProperty("/priorityIndex"),
+          dueDate: oDialogModel.getProperty("/dueDate"),
+          description: oDialogModel.getProperty("/description"),
+          favorite: oDialogModel.getProperty("/favorite"),
+        };
 
-        if (!sTitle || sTitle.length < 4 || sTitle.length > 70) {
-          MessageBox.error("Title must contain 4 to 70 characters.");
-          return false;
-        }
+        // Validate task data.
+        const oValidation = TaskService.validateTask(oTaskData);
 
-        const sCategory = oDialogModel.getProperty("/category");
-
-        if (!sCategory) {
-          MessageBox.error("Category is required.");
-          return false;
-        }
-
-        const sDueDate = oDialogModel.getProperty("/dueDate");
-
-        if (!sDueDate) {
-          MessageBox.error("Due Date is required.");
-          return false;
-        }
-
-        return true;
-      },
-
-      onSaveTask: function () {
-        if (!this._validateTask()) {
+        if (!oValidation.valid) {
+          MessageBox.error(oValidation.message);
           return;
         }
-
-        const oDialogModel = this._oDialog.getModel("dialog");
 
         const oTaskModel = this.getOwnerComponent().getModel("tasks");
         const aTasks = oTaskModel.getProperty("/tasks");
 
         const bEditMode = oDialogModel.getProperty("/editMode");
-        const iPriorityIndex = oDialogModel.getProperty("/priorityIndex");
 
-        const sPriority =
-          iPriorityIndex === 0
-            ? "Low"
-            : iPriorityIndex === 1
-              ? "Medium"
-              : "High";
+        const bSaved = TaskService.saveTask(aTasks, oTaskData, bEditMode);
 
-        if (bEditMode) {
-          // Update existing task.
-          const sId = oDialogModel.getProperty("/id");
-
-          const oExistingTask = aTasks.find(function (oTask) {
-            return oTask.id === sId;
-          });
-
-          if (oExistingTask) {
-            oExistingTask.title = oDialogModel.getProperty("/title");
-            oExistingTask.category = oDialogModel.getProperty("/category");
-            oExistingTask.dueDate = oDialogModel.getProperty("/dueDate");
-            oExistingTask.description =
-              oDialogModel.getProperty("/description");
-            oExistingTask.favorite = oDialogModel.getProperty("/favorite");
-            oExistingTask.priority = sPriority;
-          }
-
-          MessageToast.show("Task Updated");
-        } else {
-          // Create a new task.
-          aTasks.push({
-            id: "T" + (aTasks.length + 101),
-            title: oDialogModel.getProperty("/title"),
-            category: oDialogModel.getProperty("/category"),
-            priority: sPriority,
-            status: "Open",
-            dueDate: oDialogModel.getProperty("/dueDate"),
-            description: oDialogModel.getProperty("/description"),
-            favorite: oDialogModel.getProperty("/favorite"),
-          });
-
-          MessageToast.show("Task Created");
+        if (!bSaved) {
+          MessageBox.error("Unable to find the task to update.");
+          return;
         }
+
+        MessageToast.show(bEditMode ? "Task Updated" : "Task Created");
 
         // Refresh task data and statistics.
         oTaskModel.refresh(true);

@@ -1,4 +1,3 @@
-
 <mvc:View
     controllerName="SprintBoardLite.controller.Detail"
     xmlns:mvc="sap.ui.core.mvc"

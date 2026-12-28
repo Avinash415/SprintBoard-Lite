@@ -1,15 +1,33 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
     <title>SprintBoardLite</title>
+
+    <!-- Application Stylesheets -->
+    <link
+        rel="stylesheet"
+        type="text/css"
+        href="./css/style.css"
+    />
+
+    <link
+        rel="stylesheet"
+        type="text/css"
+        href="./css/footer.css"
+    />
+
     <style>
         html, body, body > div, #container, #container-uiarea {
             height: 100%;
         }
     </style>
+
+    <!-- SAPUI5 Bootstrap -->
     <script
         id="sap-ui-bootstrap"
         src="https://sdk.openui5.org/1.148.1/resources/sap-ui-core.js"
@@ -23,7 +41,9 @@
         data-sap-ui-frame-options="trusted"
     ></script>
 </head>
+
 <body class="sapUiBody sapUiSizeCompact" id="content">
+
     <div
         data-sap-ui-component
         data-name="SprintBoardLite"
@@ -31,5 +51,6 @@
         data-settings='{"id" : "SprintBoardLite"}'
         data-handle-validation="true"
     ></div>
+
 </body>
 </html>

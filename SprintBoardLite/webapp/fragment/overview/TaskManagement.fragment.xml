@@ -1,0 +1,217 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <!-- Task Table Container -->
+    <Panel class="taskContainer">
+        <headerToolbar>
+            <Toolbar class="taskToolbar">
+                <Title
+                    text="All Tasks"
+                    level="H5"
+                    class="sectionTitle" />
+
+                <ObjectStatus
+                    text="{= ${tasks>/tasks}.length + ' Tasks'}"
+                    class="taskCountBadge" />
+
+                <ToolbarSpacer />
+            </Toolbar>
+        </headerToolbar>
+
+        <!-- Search and Filter Controls -->
+        <VBox class="filterSection">
+            <HBox
+                class="filterRow"
+                justifyContent="SpaceBetween"
+                wrap="Wrap"
+                alignItems="Center">
+
+                <SearchField
+                    id="searchField"
+                    width="100%"
+                    placeholder="Search by task title..."
+                    liveChange="onSearch"
+                    class="searchField" />
+
+                <HBox
+                    class="filterControls"
+                    wrap="Wrap"
+                    alignItems="Center">
+
+                    <Select
+                        id="statusFilter"
+                        width="11rem"
+                        change="onFilterChange"
+                        class="filterSelect">
+                        <items>
+                            <core:Item key="" text="Status: All" />
+                            <core:Item key="Open" text="Open" />
+                            <core:Item key="In Progress" text="In Progress" />
+                            <core:Item key="Done" text="Done" />
+                        </items>
+                    </Select>
+
+                    <Select
+                        id="categoryFilter"
+                        width="11rem"
+                        change="onFilterChange"
+                        class="filterSelect">
+                        <items>
+                            <core:Item key="" text="Category: All" />
+                            <core:Item key="Learning" text="Learning" />
+                            <core:Item key="Planning" text="Planning" />
+                            <core:Item key="Onboarding" text="Onboarding" />
+                        </items>
+                    </Select>
+
+                    <Select
+                        id="pageSizeSelect"
+                        width="9rem"
+                        selectedKey="10"
+                        change="onPageSizeChange"
+                        class="filterSelect">
+                        <items>
+                            <core:Item key="5" text="5 per page" />
+                            <core:Item key="10" text="10 per page" />
+                            <core:Item key="20" text="20 per page" />
+                            <core:Item key="50" text="50 per page" />
+                            <core:Item key="all" text="All tasks" />
+                        </items>
+                    </Select>
+
+                    <Button
+                        icon="sap-icon://sort"
+                        tooltip="Sort"
+                        press="onSort"
+                        class="filterBtn" />
+
+                    <Button
+                        icon="sap-icon://group-2"
+                        tooltip="Group"
+                        press="onGroup"
+                        class="filterBtn" />
+
+                    <Button
+                        icon="sap-icon://refresh"
+                        tooltip="Reset"
+                        press="onReset"
+                        class="filterBtn" />
+                </HBox>
+            </HBox>
+        </VBox>
+
+        <!-- Task Table -->
+        <Table
+            id="taskTable"
+            class="taskTable"
+            items="{page>/tasks}"
+            mode="None">
+
+            <columns>
+                <Column
+                    width="28%"
+                    minScreenWidth="Tablet"
+                    demandPopin="true">
+                    <Text text="TASK" />
+                </Column>
+
+                <Column
+                    width="16%"
+                    minScreenWidth="Tablet"
+                    demandPopin="true">
+                    <Text text="CATEGORY" />
+                </Column>
+
+                <Column
+                    width="14%"
+                    minScreenWidth="Tablet"
+                    demandPopin="true">
+                    <Text text="PRIORITY" />
+                </Column>
+
+                <Column
+                    width="16%"
+                    minScreenWidth="Tablet"
+                    demandPopin="true">
+                    <Text text="STATUS" />
+                </Column>
+
+                <Column
+                    width="14%"
+                    minScreenWidth="Tablet"
+                    demandPopin="true"
+                    hAlign="End">
+                    <Text text="DUE DATE" />
+                </Column>
+            </columns>
+
+            <items>
+                <ColumnListItem
+                    type="Navigation"
+                    press="onTaskPress"
+                    class="taskRow">
+                    <cells>
+                        <Text
+                            text="{page>title}"
+                            class="taskTitleCell" />
+
+                        <Text text="{page>category}" />
+
+                        <ObjectStatus
+                            text="{page>priority}"
+                            state="{
+                                path: 'page>priority',
+                                formatter: '.formatter.priorityState'
+                            }"
+                            inverted="true"
+                            class="priorityPill" />
+
+                        <ObjectStatus
+                            text="{page>status}"
+                            state="{
+                                path: 'page>status',
+                                formatter: '.formatter.statusState'
+                            }"
+                            inverted="true"
+                            class="statusPill" />
+
+                        <Text
+                            text="{page>dueDate}"
+                            class="dueDateCell" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+        <!-- Pagination Controls -->
+        <HBox
+            class="paginationBar"
+            justifyContent="End"
+            alignItems="Center">
+
+            <Text
+                text="{= ${page>/startItem} + '-' + ${page>/endItem} + ' of ' + ${page>/totalTasks} + ' tasks'}"
+                class="paginationInfo" />
+
+            <Button
+                icon="sap-icon://navigation-left-arrow"
+                tooltip="Previous Page"
+                type="Transparent"
+                enabled="{= ${page>/currentPage} > 1}"
+                press="onPreviousPage" />
+
+            <Text
+                text="{= 'Page ' + ${page>/currentPage} + ' of ' + ${page>/totalPages}}"
+                class="paginationPage" />
+
+            <Button
+                icon="sap-icon://navigation-right-arrow"
+                tooltip="Next Page"
+                type="Transparent"
+                enabled="{= ${page>/currentPage} &lt; ${page>/totalPages}}"
+                press="onNextPage" />
+        </HBox>
+    </Panel>
+
+</core:FragmentDefinition>

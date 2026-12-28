@@ -1,0 +1,84 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <HBox
+        class="statsRow"
+        wrap="Wrap"
+        justifyContent="SpaceBetween">
+
+        <!-- Open Tasks -->
+        <Panel class="statCard">
+            <HBox
+                class="statCardContent"
+                alignItems="Center">
+
+                <VBox class="statNumberBox info">
+                    <ObjectNumber
+                        number="{stats>/open}"
+                        emphasized="true"
+                        class="statNumber" />
+                </VBox>
+
+                <VBox class="statTextBox">
+                    <Text
+                        text="OPEN TASKS"
+                        class="statLabel" />
+                    <Text
+                        text="Current sprint"
+                        class="statSub" />
+                </VBox>
+            </HBox>
+        </Panel>
+
+        <!-- Tasks Due This Week -->
+        <Panel class="statCard">
+            <HBox
+                class="statCardContent"
+                alignItems="Center">
+
+                <VBox class="statNumberBox warning">
+                    <ObjectNumber
+                        number="{stats>/dueThisWeek}"
+                        emphasized="true"
+                        class="statNumber" />
+                </VBox>
+
+                <VBox class="statTextBox">
+                    <Text
+                        text="DUE THIS WEEK"
+                        class="statLabel" />
+                    <Text
+                        text="Current sprint"
+                        class="statSub" />
+                </VBox>
+            </HBox>
+        </Panel>
+
+        <!-- Completed Tasks -->
+        <Panel class="statCard">
+            <HBox
+                class="statCardContent"
+                alignItems="Center">
+
+                <VBox class="statNumberBox success">
+                    <ObjectNumber
+                        number="{stats>/done}"
+                        emphasized="true"
+                        class="statNumber" />
+                </VBox>
+
+                <VBox class="statTextBox">
+                    <Text
+                        text="COMPLETED"
+                        class="statLabel" />
+                    <Text
+                        text="Current sprint"
+                        class="statSub" />
+                </VBox>
+            </HBox>
+        </Panel>
+
+    </HBox>
+
+</core:FragmentDefinition>

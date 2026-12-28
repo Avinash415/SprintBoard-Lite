@@ -1,0 +1,62 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <!-- Application Header -->
+    <HBox
+        class="appHeader"
+        justifyContent="SpaceBetween"
+        alignItems="Center">
+
+        <!-- Left Section -->
+        <HBox
+            class="headerLeft"
+            alignItems="Center">
+
+            <Avatar
+                initials="S"
+                backgroundColor="Accent6"
+                displaySize="XS"
+                class="appLogo" />
+
+            <Title
+                text="SprintBoard Lite"
+                level="H5"
+                class="headerTitle" />
+
+        </HBox>
+
+        <!-- Right Section -->
+        <HBox
+            class="headerRight"
+            alignItems="Center">
+
+            <Button
+                text="Help"
+                icon="sap-icon://sys-help"
+                type="Transparent"
+                class="headerBtn" />
+
+            <Avatar
+                initials="AK"
+                displaySize="XS"
+                class="userAvatar" />
+
+        </HBox>
+
+    </HBox>
+
+    <!-- Hero Section -->
+    <VBox class="heroSection">
+
+        <Title
+            text="Team Tasks"
+            class="heroTitle" />
+
+        <Text
+            text="Plan, track and finish team tasks efficiently"
+            class="heroSubtitle" />
+
+    </VBox>
+
+</core:FragmentDefinition>

@@ -6,15 +6,10 @@ sap.ui.define(
     "sap/m/MessageToast",
     "sap/ui/core/routing/History",
     "sap/ui/core/Fragment",
+    "SprintBoardLite/service/TaskService",
   ],
-  function (
-    Controller,
-    JSONModel,
-    MessageBox,
-    MessageToast,
-    History,
-    Fragment,
-  ) {
+  function ( Controller, JSONModel, MessageBox, MessageToast, History, Fragment, TaskService,) 
+  {
     "use strict";
 
     return Controller.extend("SprintBoardLite.controller.Detail", {
@@ -185,36 +180,52 @@ sap.ui.define(
       },
 
       onSaveTask: function () {
+        if (!this._oDialog) {
+          return;
+        }
+
         const oDialogModel = this._oDialog.getModel("dialog");
 
-        const sTaskId = oDialogModel.getProperty("/id");
+        const oTaskData = {
+          id: oDialogModel.getProperty("/id"),
+          title: oDialogModel.getProperty("/title"),
+          category: oDialogModel.getProperty("/category"),
+          priorityIndex: oDialogModel.getProperty("/priorityIndex"),
+          dueDate: oDialogModel.getProperty("/dueDate"),
+          description: oDialogModel.getProperty("/description"),
+          favorite: oDialogModel.getProperty("/favorite"),
+        };
 
-        const aTasks = this.getOwnerComponent()
-          .getModel("tasks")
-          .getProperty("/tasks");
+        // Validate task data.
+        const oValidation = TaskService.validateTask(oTaskData);
 
-        const oTask = aTasks.find(function (oItem) {
-          return oItem.id === sTaskId;
+        if (!oValidation.valid) {
+          MessageBox.error(oValidation.message);
+          return;
+        }
+
+        const oTasksModel = this.getOwnerComponent().getModel("tasks");
+        const aTasks = oTasksModel.getProperty("/tasks") || [];
+
+        // Update existing task through TaskService.
+        const bSaved = TaskService.saveTask(aTasks, oTaskData, true);
+
+        if (!bSaved) {
+          MessageBox.error("Unable to find the task to update.");
+          return;
+        }
+
+        // Refresh task model.
+        oTasksModel.refresh(true);
+
+        // Synchronize Detail page model.
+        const oUpdatedTask = aTasks.find(function (oTask) {
+          return oTask.id === oTaskData.id;
         });
 
-        if (oTask) {
-          const iPriority = oDialogModel.getProperty("/priorityIndex");
+        this.getView().getModel("detail").setData(oUpdatedTask);
 
-          oTask.title = oDialogModel.getProperty("/title");
-          oTask.category = oDialogModel.getProperty("/category");
-          oTask.dueDate = oDialogModel.getProperty("/dueDate");
-          oTask.description = oDialogModel.getProperty("/description");
-          oTask.favorite = oDialogModel.getProperty("/favorite");
-
-          oTask.priority =
-            iPriority === 0 ? "Low" : iPriority === 1 ? "Medium" : "High";
-
-          this.getOwnerComponent().getModel("tasks").refresh(true);
-
-          this.getView().getModel("detail").setData(oTask);
-
-          MessageToast.show("Task updated successfully");
-        }
+        MessageToast.show("Task updated successfully");
 
         this._oDialog.close();
       },

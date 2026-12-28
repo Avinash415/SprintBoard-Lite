@@ -63,7 +63,18 @@ sap.ui.define(
           this._refreshTaskPage();
         });
 
+        const oRouter = this.getOwnerComponent().getRouter();
+
+        oRouter
+          .getRoute("Overview")
+          .attachPatternMatched(this._onOverviewMatched, this);
+
         // Initial update.
+        this._updateStatistics();
+        this._refreshTaskPage();
+      },
+
+      _onOverviewMatched: function () {
         this._updateStatistics();
         this._refreshTaskPage();
       },

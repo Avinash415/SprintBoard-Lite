@@ -11,19 +11,23 @@
         class="overviewPage"
     >
         <content>
-            <!-- ========== APP HEADER ========== -->
+            <!-- Application Header -->
             <HBox
                 class="appHeader"
                 justifyContent="SpaceBetween"
                 alignItems="Center"
             >
-                <HBox alignItems="Center" class="headerLeft">
+                <HBox
+                    class="headerLeft"
+                    alignItems="Center"
+                >
                     <Avatar
                         initials="S"
                         backgroundColor="Accent6"
                         displaySize="XS"
                         class="appLogo"
                     />
+
                     <Title
                         text="SprintBoard Lite"
                         level="H5"
@@ -31,13 +35,17 @@
                     />
                 </HBox>
 
-                <HBox alignItems="Center" class="headerRight">
+                <HBox
+                    class="headerRight"
+                    alignItems="Center"
+                >
                     <Button
                         text="Help"
                         icon="sap-icon://sys-help"
                         type="Transparent"
                         class="headerBtn"
                     />
+
                     <Avatar
                         initials="AK"
                         displaySize="XS"
@@ -46,17 +54,24 @@
                 </HBox>
             </HBox>
 
-            <!-- ========== HERO SECTION ========== -->
+            <!-- Hero Section -->
             <VBox class="heroSection">
-                <Title text="Team Tasks" class="heroTitle"/>
+                <Title
+                    text="Team Tasks"
+                    class="heroTitle"
+                />
+
                 <Text
                     text="Plan, track and finish team tasks efficiently"
                     class="heroSubtitle"
                 />
             </VBox>
 
-            <!-- ========== NEW TASK BUTTON ========== -->
-            <HBox justifyContent="End" class="actionBar">
+            <!-- Create Task Button -->
+            <HBox
+                class="actionBar"
+                justifyContent="End"
+            >
                 <Button
                     text="{i18n>newTask}"
                     icon="sap-icon://add"
@@ -66,11 +81,18 @@
                 />
             </HBox>
 
-            <!-- ========== STATISTICS CARDS ========== -->
-            <HBox class="statsRow" wrap="Wrap" justifyContent="SpaceBetween">
+            <!-- Task Statistics -->
+            <HBox
+                class="statsRow"
+                wrap="Wrap"
+                justifyContent="SpaceBetween"
+            >
                 <!-- Open Tasks -->
                 <Panel class="statCard">
-                    <HBox alignItems="Center" class="statCardContent">
+                    <HBox
+                        class="statCardContent"
+                        alignItems="Center"
+                    >
                         <VBox class="statNumberBox info">
                             <ObjectNumber
                                 number="{stats>/open}"
@@ -78,16 +100,27 @@
                                 class="statNumber"
                             />
                         </VBox>
+
                         <VBox class="statTextBox">
-                            <Text text="OPEN TASKS" class="statLabel"/>
-                            <Text text="Current sprint" class="statSub"/>
+                            <Text
+                                text="OPEN TASKS"
+                                class="statLabel"
+                            />
+
+                            <Text
+                                text="Current sprint"
+                                class="statSub"
+                            />
                         </VBox>
                     </HBox>
                 </Panel>
 
-                <!-- Due This Week -->
+                <!-- Tasks Due This Week -->
                 <Panel class="statCard">
-                    <HBox alignItems="Center" class="statCardContent">
+                    <HBox
+                        class="statCardContent"
+                        alignItems="Center"
+                    >
                         <VBox class="statNumberBox warning">
                             <ObjectNumber
                                 number="{stats>/dueThisWeek}"
@@ -95,16 +128,27 @@
                                 class="statNumber"
                             />
                         </VBox>
+
                         <VBox class="statTextBox">
-                            <Text text="DUE THIS WEEK" class="statLabel"/>
-                            <Text text="Current sprint" class="statSub"/>
+                            <Text
+                                text="DUE THIS WEEK"
+                                class="statLabel"
+                            />
+
+                            <Text
+                                text="Current sprint"
+                                class="statSub"
+                            />
                         </VBox>
                     </HBox>
                 </Panel>
 
-                <!-- Completed -->
+                <!-- Completed Tasks -->
                 <Panel class="statCard">
-                    <HBox alignItems="Center" class="statCardContent">
+                    <HBox
+                        class="statCardContent"
+                        alignItems="Center"
+                    >
                         <VBox class="statNumberBox success">
                             <ObjectNumber
                                 number="{stats>/done}"
@@ -112,29 +156,42 @@
                                 class="statNumber"
                             />
                         </VBox>
+
                         <VBox class="statTextBox">
-                            <Text text="COMPLETED" class="statLabel"/>
-                            <Text text="Current sprint" class="statSub"/>
+                            <Text
+                                text="COMPLETED"
+                                class="statLabel"
+                            />
+
+                            <Text
+                                text="Current sprint"
+                                class="statSub"
+                            />
                         </VBox>
                     </HBox>
                 </Panel>
             </HBox>
 
-            <!-- ========== TASKS CONTAINER ========== -->
+            <!-- Task Table Container -->
             <Panel class="taskContainer">
-                <!-- Header -->
                 <headerToolbar>
                     <Toolbar class="taskToolbar">
-                        <Title text="All Tasks" level="H5" class="sectionTitle"/>
+                        <Title
+                            text="All Tasks"
+                            level="H5"
+                            class="sectionTitle"
+                        />
+
                         <ObjectStatus
                             text="{= ${tasks>/tasks}.length + ' Tasks'}"
                             class="taskCountBadge"
                         />
-                        <ToolbarSpacer/>
+
+                        <ToolbarSpacer />
                     </Toolbar>
                 </headerToolbar>
 
-                <!-- Filter Bar -->
+                <!-- Search and Filter Controls -->
                 <VBox class="filterSection">
                     <HBox
                         class="filterRow"
@@ -150,7 +207,12 @@
                             class="searchField"
                         />
 
-                        <HBox class="filterControls" wrap="Wrap" alignItems="Center">
+                        <HBox
+                            class="filterControls"
+                            wrap="Wrap"
+                            alignItems="Center"
+                        >
+                            <!-- Status Filter -->
                             <Select
                                 id="statusFilter"
                                 width="11rem"
@@ -158,13 +220,29 @@
                                 class="filterSelect"
                             >
                                 <items>
-                                    <core:Item key="" text="Status: All"/>
-                                    <core:Item key="Open" text="Open"/>
-                                    <core:Item key="In Progress" text="In Progress"/>
-                                    <core:Item key="Done" text="Done"/>
+                                    <core:Item
+                                        key=""
+                                        text="Status: All"
+                                    />
+
+                                    <core:Item
+                                        key="Open"
+                                        text="Open"
+                                    />
+
+                                    <core:Item
+                                        key="In Progress"
+                                        text="In Progress"
+                                    />
+
+                                    <core:Item
+                                        key="Done"
+                                        text="Done"
+                                    />
                                 </items>
                             </Select>
 
+                            <!-- Category Filter -->
                             <Select
                                 id="categoryFilter"
                                 width="11rem"
@@ -172,25 +250,75 @@
                                 class="filterSelect"
                             >
                                 <items>
-                                    <core:Item key="" text="Category: All"/>
-                                    <core:Item key="Learning" text="Learning"/>
-                                    <core:Item key="Planning" text="Planning"/>
-                                    <core:Item key="Onboarding" text="Onboarding"/>
+                                    <core:Item
+                                        key=""
+                                        text="Category: All"
+                                    />
+
+                                    <core:Item
+                                        key="Learning"
+                                        text="Learning"
+                                    />
+
+                                    <core:Item
+                                        key="Planning"
+                                        text="Planning"
+                                    />
+
+                                    <core:Item
+                                        key="Onboarding"
+                                        text="Onboarding"
+                                    />
                                 </items>
                             </Select>
 
+                            <!-- Rows Per Page -->
+                            <Select
+                                id="pageSizeSelect"
+                                width="9rem"
+                                selectedKey="10"
+                                change="onPageSizeChange"
+                                class="filterSelect"
+                            >
+                                <items>
+                                    <core:Item
+                                        key="5"
+                                        text="5 per page"
+                                    />
+                                    <core:Item
+                                        key="10"
+                                        text="10 per page"
+                                    />
+                                    <core:Item
+                                        key="20"
+                                        text="20 per page"
+                                    />
+                                    <core:Item
+                                        key="50"
+                                        text="50 per page"
+                                    />
+                                    <core:Item
+                                        key="all"
+                                        text="All tasks"
+                                    />
+                                </items>
+                            </Select>
+
+                            <!-- Table Actions -->
                             <Button
                                 icon="sap-icon://sort"
                                 tooltip="Sort"
                                 press="onSort"
                                 class="filterBtn"
                             />
+
                             <Button
                                 icon="sap-icon://group-2"
                                 tooltip="Group"
                                 press="onGroup"
                                 class="filterBtn"
                             />
+
                             <Button
                                 icon="sap-icon://refresh"
                                 tooltip="Reset"
@@ -201,30 +329,53 @@
                     </HBox>
                 </VBox>
 
-                <!-- Table -->
+                <!-- Task Table -->
                 <Table
                     id="taskTable"
                     class="taskTable"
-                    growing="true"
-                    growingScrollToLoad="true"
-                    items="{tasks>/tasks}"
+                    items="{page>/tasks}"
                     mode="None"
                 >
                     <columns>
-                        <Column width="28%" minScreenWidth="Tablet" demandPopin="true">
-                            <Text text="TASK"/>
+                        <Column
+                            width="28%"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                        >
+                            <Text text="TASK" />
                         </Column>
-                        <Column width="16%" minScreenWidth="Tablet" demandPopin="true">
-                            <Text text="CATEGORY"/>
+
+                        <Column
+                            width="16%"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                        >
+                            <Text text="CATEGORY" />
                         </Column>
-                        <Column width="14%" minScreenWidth="Tablet" demandPopin="true">
-                            <Text text="PRIORITY"/>
+
+                        <Column
+                            width="14%"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                        >
+                            <Text text="PRIORITY" />
                         </Column>
-                        <Column width="16%" minScreenWidth="Tablet" demandPopin="true">
-                            <Text text="STATUS"/>
+
+                        <Column
+                            width="16%"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                        >
+                            <Text text="STATUS" />
                         </Column>
-                        <Column width="14%" minScreenWidth="Tablet" demandPopin="true" hAlign="End">
-                            <Text text="DUE DATE"/>
+
+                        <Column
+                            width="14%"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                            hAlign="End"
+                        >
+                            <Text text="DUE DATE" />
                         </Column>
                     </columns>
 
@@ -235,37 +386,90 @@
                             class="taskRow"
                         >
                             <cells>
-                                <Text text="{tasks>title}" class="taskTitleCell"/>
-                                <Text text="{tasks>category}"/>
+                                <Text
+                                    text="{page>title}"
+                                    class="taskTitleCell"
+                                />
+
+                                <Text text="{page>category}" />
+
                                 <ObjectStatus
-                                    text="{tasks>priority}"
+                                    text="{page>priority}"
                                     state="{
-                                        path: 'tasks>priority',
-                                        formatter: '.formatter.priorityState'
-                                    }"
+                        path: 'page>priority',
+                        formatter: '.formatter.priorityState'
+                    }"
                                     inverted="true"
                                     class="priorityPill"
                                 />
+
                                 <ObjectStatus
-                                    text="{tasks>status}"
+                                    text="{page>status}"
                                     state="{
-                                        path: 'tasks>status',
-                                        formatter: '.formatter.statusState'
-                                    }"
+                        path: 'page>status',
+                        formatter: '.formatter.statusState'
+                    }"
                                     inverted="true"
                                     class="statusPill"
                                 />
-                                <Text text="{tasks>dueDate}" class="dueDateCell"/>
+
+                                <Text
+                                    text="{page>dueDate}"
+                                    class="dueDateCell"
+                                />
                             </cells>
                         </ColumnListItem>
                     </items>
                 </Table>
+
+                <!-- Pagination Controls -->
+                <HBox
+                    class="paginationBar"
+                    justifyContent="End"
+                    alignItems="Center"
+                >
+                    <Text
+                        text="{= ${page>/startItem} + '-' + ${page>/endItem} + ' of ' + ${page>/totalTasks} + ' tasks'}"
+                        class="paginationInfo"
+                    />
+
+                    <Button
+                        icon="sap-icon://navigation-left-arrow"
+                        tooltip="Previous Page"
+                        type="Transparent"
+                        enabled="{= ${page>/currentPage} > 1}"
+                        press="onPreviousPage"
+                    />
+
+                    <Text
+                        text="{= 'Page ' + ${page>/currentPage} + ' of ' + ${page>/totalPages}}"
+                        class="paginationPage"
+                    />
+
+                    <Button
+                        icon="sap-icon://navigation-right-arrow"
+                        tooltip="Next Page"
+                        type="Transparent"
+                        enabled="{= ${page>/currentPage} &lt; ${page>/totalPages}}"
+                        press="onNextPage"
+                    />
+                </HBox>
             </Panel>
 
-            <!-- Tip -->
-            <HBox class="tipBar" alignItems="Center">
-                <core:Icon src="sap-icon://hint" size="0.9rem" class="tipIcon"/>
-                <Text text="Tip: Select any task row to open the Details page"/>
+            <!-- Footer Tip -->
+            <HBox
+                class="tipBar"
+                alignItems="Center"
+            >
+                <core:Icon
+                    src="sap-icon://hint"
+                    size="0.9rem"
+                    class="tipIcon"
+                />
+
+                <Text
+                    text="Tip: Select any task row to open the Details page"
+                />
             </HBox>
         </content>
     </Page>

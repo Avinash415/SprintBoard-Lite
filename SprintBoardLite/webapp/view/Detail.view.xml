@@ -1,115 +1,114 @@
+
 <mvc:View
     controllerName="SprintBoardLite.controller.Detail"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:core="sap.ui.core"
-    displayBlock="true"
->
+    displayBlock="true">
+
     <Page
         showHeader="false"
         backgroundDesign="Solid"
-        class="detailPage"
-    >
+        class="detailPage">
+
         <content>
+
             <!-- APPLICATION HEADER -->
             <HBox
                 class="appHeader"
                 justifyContent="SpaceBetween"
-                alignItems="Center"
-            >
+                alignItems="Center">
+
                 <HBox
                     alignItems="Center"
-                    class="headerLeft"
-                >
+                    class="headerLeft">
+
                     <Avatar
                         initials="S"
                         backgroundColor="Accent6"
-                        displaySize="XS"
-                    />
+                        displaySize="XS" />
 
                     <Title
                         text="SprintBoard Lite"
                         level="H5"
-                        class="headerTitle"
-                    />
+                        class="headerTitle" />
+
                 </HBox>
 
                 <HBox alignItems="Center">
+
                     <Button
                         text="Help"
                         icon="sap-icon://sys-help"
                         type="Transparent"
-                        class="headerBtn"
-                    />
+                        class="headerBtn" />
 
                     <Avatar
                         initials="JD"
                         displaySize="XS"
-                        class="userAvatar"
-                    />
+                        class="userAvatar" />
+
                 </HBox>
             </HBox>
 
-            <!-- BREADCRUMB -->
+
+            <!-- BREADCRUMB NAVIGATION -->
             <HBox
                 class="detailBreadcrumb"
-                alignItems="Center"
-            >
+                alignItems="Center">
+
                 <Button
                     icon="sap-icon://nav-back"
                     type="Transparent"
                     press="onBack"
-                    class="backBtn"
-                />
+                    class="backBtn" />
 
                 <Link
                     text="All tasks"
                     press="onBack"
-                    class="breadcrumbLink"
-                />
+                    class="breadcrumbLink" />
 
                 <Text
                     text="/"
-                    class="breadcrumbSeparator"
-                />
+                    class="breadcrumbSeparator" />
 
                 <Text
                     text="{= 'Task ' + ${detail>/id} }"
-                    class="breadcrumbCurrent"
-                />
+                    class="breadcrumbCurrent" />
+
             </HBox>
+
 
             <!-- TASK HEADING -->
             <HBox
                 class="detailHeading"
                 justifyContent="SpaceBetween"
                 alignItems="Center"
-                wrap="Wrap"
-            >
+                wrap="Wrap">
+
                 <VBox class="headingContent">
+
                     <Title
                         text="{detail>/title}"
                         level="H2"
-                        class="detailTitle"
-                    />
+                        class="detailTitle" />
 
                     <HBox
                         class="statusRow"
-                        alignItems="Center"
-                    >
+                        alignItems="Center">
+
                         <ObjectStatus
                             text="{detail>/status}"
                             state="{= ${detail>/status} === 'Completed' || ${detail>/status} === 'Done' ? 'Success' : ${detail>/status} === 'In Progress' ? 'Information' : 'Warning' }"
                             inverted="false"
-                            class="statusBadge"
-                        />
+                            class="statusBadge" />
 
                         <ObjectStatus
                             text="{= ${detail>/priority} + ' priority' }"
                             state="{= ${detail>/priority} === 'High' ? 'Error' : ${detail>/priority} === 'Medium' ? 'Warning' : 'Success' }"
                             inverted="false"
-                            class="priorityBadge"
-                        />
+                            class="priorityBadge" />
+
                     </HBox>
                 </VBox>
 
@@ -118,169 +117,193 @@
                     icon="sap-icon://edit"
                     type="Emphasized"
                     press="onEdit"
-                    class="editButton"
-                />
+                    class="editButton" />
+
             </HBox>
+
 
             <!-- MAIN CONTENT -->
             <HBox
                 class="detailContent"
                 alignItems="Stretch"
                 justifyContent="Start"
-                wrap="NoWrap"
-            >
-                <!-- TASK INFORMATION -->
+                wrap="NoWrap">
+
+                <!-- TASK INFORMATION PANEL -->
                 <VBox class="infoPanel">
+
                     <Title
                         text="Task information"
                         level="H4"
-                        class="panelTitle"
-                    />
+                        class="panelTitle" />
 
                     <VBox class="infoContent">
+
+                        <!-- TASK ID -->
                         <HBox class="infoRow">
+
                             <Text
                                 text="TASK ID"
-                                class="infoLabel"
-                            />
+                                class="infoLabel" />
+
                             <Text
                                 text="{detail>/id}"
-                                class="infoValue"
-                            />
+                                class="infoValue" />
+
                         </HBox>
 
+                        <!-- CATEGORY -->
                         <HBox class="infoRow">
+
                             <Text
                                 text="CATEGORY"
-                                class="infoLabel"
-                            />
+                                class="infoLabel" />
+
                             <Text
                                 text="{detail>/category}"
-                                class="infoValue"
-                            />
+                                class="infoValue" />
+
                         </HBox>
 
+                        <!-- DUE DATE -->
                         <HBox class="infoRow">
+
                             <Text
                                 text="DUE DATE"
-                                class="infoLabel"
-                            />
+                                class="infoLabel" />
+
                             <Text
                                 text="{path: 'detail>/dueDate', formatter: '.formatDate'}"
-                                class="infoValue"
-                            />
+                                class="infoValue" />
+
                         </HBox>
 
+                        <!-- PRIORITY -->
                         <HBox class="infoRow">
+
                             <Text
                                 text="PRIORITY"
-                                class="infoLabel"
-                            />
+                                class="infoLabel" />
+
                             <Text
                                 text="{detail>/priority}"
-                                class="infoValue"
-                            />
+                                class="infoValue" />
+
                         </HBox>
 
+                        <!-- STATUS -->
                         <HBox class="infoRow">
+
                             <Text
                                 text="STATUS"
-                                class="infoLabel"
-                            />
+                                class="infoLabel" />
+
                             <Text
                                 text="{detail>/status}"
-                                class="infoValue"
-                            />
+                                class="infoValue" />
+
                         </HBox>
 
+                        <!-- FAVORITE -->
                         <HBox class="infoRow lastRow">
+
                             <Text
                                 text="FAVORITE"
-                                class="infoLabel"
-                            />
+                                class="infoLabel" />
+
                             <ObjectStatus
                                 text="{= ${detail>/favorite} ? 'Yes' : 'No' }"
-                                state="{= ${detail>/favorite} ? 'Success' : 'None' }"
-                            />
+                                state="{= ${detail>/favorite} ? 'Success' : 'None' }" />
+
                         </HBox>
+
                     </VBox>
 
-                    <!-- DESCRIPTION -->
+
+                    <!-- TASK DESCRIPTION -->
                     <VBox class="descriptionSection">
+
                         <Title
                             text="Description"
                             level="H5"
-                            class="descriptionTitle"
-                        />
+                            class="descriptionTitle" />
 
                         <Text
                             text="{detail>/description}"
                             wrapping="true"
-                            class="descriptionText"
-                        />
+                            class="descriptionText" />
+
                     </VBox>
+
                 </VBox>
 
-                <!-- QUICK ACTIONS -->
+
+                <!-- QUICK ACTIONS PANEL -->
                 <VBox class="actionPanel">
+
                     <Title
                         text="Quick actions"
                         level="H4"
-                        class="panelTitle"
-                    />
+                        class="panelTitle" />
 
                     <VBox class="actionContent">
+
+                        <!-- MARK TASK AS COMPLETED -->
                         <Button
                             text="Mark completed"
                             icon="sap-icon://accept"
                             width="100%"
                             press="onMarkComplete"
-                            class="actionBtn successBtn"
-                        />
+                            class="actionBtn successBtn" />
 
+                        <!-- EDIT TASK -->
                         <Button
                             text="Edit details"
                             icon="sap-icon://edit"
                             width="100%"
                             press="onEdit"
-                            class="actionBtn editDetailsBtn"
-                        />
+                            class="actionBtn editDetailsBtn" />
 
-                        <!-- Delete Task -->
+                        <!-- DELETE TASK -->
                         <Button
                             text="Delete task"
                             icon="sap-icon://delete"
                             width="100%"
                             press="onDelete"
-                            class="actionBtn deleteBtn"
-                        />
+                            class="actionBtn deleteBtn" />
 
+                        <!-- BACK TO OVERVIEW -->
                         <Button
                             text="Back to tasks"
                             icon="sap-icon://nav-back"
                             width="100%"
                             press="onBack"
-                            class="actionBtn backBtnAction"
-                        />
+                            class="actionBtn backBtnAction" />
+
                     </VBox>
+
                 </VBox>
+
             </HBox>
+
 
             <!-- FOOTER TIP -->
             <HBox
                 class="detailTip"
-                alignItems="Center"
-            >
+                alignItems="Center">
+
                 <core:Icon
                     src="sap-icon://hint"
                     size="0.8rem"
-                    class="tipIcon"
-                />
+                    class="tipIcon" />
 
                 <Text
-                    text="Tip: back navigation should also work using browser history."
-                />
+                    text="Tip: back navigation should also work using browser history." />
+
             </HBox>
+
         </content>
+
     </Page>
+
 </mvc:View>

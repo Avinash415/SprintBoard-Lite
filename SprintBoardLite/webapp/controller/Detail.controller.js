@@ -1,49 +1,38 @@
+
 sap.ui.define([
     "sap/ui/core/mvc/Controller",
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageBox",
     "sap/m/MessageToast",
-    "sap/ui/core/routing/History"
-], function (
-    Controller,
-    JSONModel,
-    MessageBox,
-    MessageToast,
-    History
-) {
+    "sap/ui/core/routing/History",
+    "sap/ui/core/Fragment"
+], function ( Controller, JSONModel, MessageBox, MessageToast, History, Fragment) 
+{
     "use strict";
 
     return Controller.extend("SprintBoardLite.controller.Detail", {
 
         onInit: function () {
+            const oRouter = this.getOwnerComponent().getRouter();
 
-            this.getOwnerComponent()
-                .getRouter()
-                .getRoute("Detail")
-                .attachPatternMatched(
-                    this._onObjectMatched,
-                    this
-                );
-
+            oRouter.getRoute("Detail").attachPatternMatched(
+                this._onObjectMatched,
+                this
+            );
         },
 
         _onObjectMatched: function (oEvent) {
+            const sTaskId = oEvent.getParameter("arguments").taskId;
 
-            const sTaskId =
-                oEvent.getParameter("arguments").taskId;
+            const aTasks = this.getOwnerComponent()
+                .getModel("tasks")
+                .getProperty("/tasks");
 
-            const aTasks =
-                this.getOwnerComponent()
-                    .getModel("tasks")
-                    .getProperty("/tasks");
-
-            const oTask =
-                aTasks.find(function (oItem) {
-                    return oItem.id === sTaskId;
-                });
+            const oTask = aTasks.find(function (oItem) {
+                return oItem.id === sTaskId;
+            });
 
             if (!oTask) {
-
                 MessageBox.error("Task not found");
 
                 this.getOwnerComponent()
@@ -53,18 +42,12 @@ sap.ui.define([
                 return;
             }
 
-            const oDetailModel =
-                new JSONModel(oTask);
+            const oDetailModel = new JSONModel(oTask);
 
-            this.getView().setModel(
-                oDetailModel,
-                "detail"
-            );
+            this.getView().setModel(oDetailModel, "detail");
         },
 
-
         formatDate: function (sDate) {
-
             if (!sDate) {
                 return "";
             }
@@ -88,36 +71,24 @@ sap.ui.define([
             });
         },
 
-
         onBack: function () {
-
-            const oHistory =
-                History.getInstance();
-
-            const sPreviousHash =
-                oHistory.getPreviousHash();
+            const oHistory = History.getInstance();
+            const sPreviousHash = oHistory.getPreviousHash();
 
             if (sPreviousHash !== undefined) {
-
                 window.history.go(-1);
-
-            } else {
-
-                this.getOwnerComponent()
-                    .getRouter()
-                    .navTo(
-                        "Overview",
-                        {},
-                        true
-                    );
+                return;
             }
+
+            this.getOwnerComponent()
+                .getRouter()
+                .navTo("Overview", {}, true);
         },
 
         onEdit: async function () {
-
+            // Load the dialog only once and reuse it.
             if (!this._oDialog) {
-
-                this._oDialog = await sap.ui.core.Fragment.load({
+                this._oDialog = await Fragment.load({
                     id: this.getView().getId(),
                     name: "SprintBoardLite.fragment.TaskEditor",
                     controller: this
@@ -126,175 +97,117 @@ sap.ui.define([
                 this.getView().addDependent(this._oDialog);
             }
 
-            const oTask =
-                this.getView()
-                    .getModel("detail")
-                    .getData();
+            const oTask = this.getView()
+                .getModel("detail")
+                .getData();
 
             const iPriority =
                 oTask.priority === "Low" ? 0 :
-                    oTask.priority === "Medium" ? 1 : 2;
+                oTask.priority === "Medium" ? 1 : 2;
 
-            const oEditModel =
-                new sap.ui.model.json.JSONModel({
+            const oEditModel = new JSONModel({
+                dialogTitle: "Edit Task",
+                id: oTask.id,
+                title: oTask.title,
+                category: oTask.category,
+                priorityIndex: iPriority,
+                dueDate: oTask.dueDate,
+                description: oTask.description,
+                favorite: oTask.favorite,
+                editMode: true
+            });
 
-                    dialogTitle: "Edit Task",
-
-                    id: oTask.id,
-
-                    title: oTask.title,
-
-                    category: oTask.category,
-
-                    priorityIndex: iPriority,
-
-                    dueDate: oTask.dueDate,
-
-                    description: oTask.description,
-
-                    favorite: oTask.favorite,
-
-                    editMode: true
-                });
-
-            this._oDialog.setModel(
-                oEditModel,
-                "dialog"
-            );
-
+            this._oDialog.setModel(oEditModel, "dialog");
             this._oDialog.open();
         },
 
         onMarkComplete: function () {
+            const sTaskId = this.getView()
+                .getModel("detail")
+                .getProperty("/id");
 
-            const sTaskId =
-                this.getView()
-                    .getModel("detail")
-                    .getProperty("/id");
+            const oTasksModel = this.getOwnerComponent()
+                .getModel("tasks");
 
-            const oTasksModel =
-                this.getOwnerComponent()
-                    .getModel("tasks");
+            const aTasks = oTasksModel.getProperty("/tasks");
 
-            const aTasks =
-                oTasksModel.getProperty("/tasks");
+            const oTask = aTasks.find(function (oItem) {
+                return oItem.id === sTaskId;
+            });
 
-            const oTask =
-                aTasks.find(
-                    o => o.id === sTaskId
-                );
-
-            if (oTask) {
-
-                oTask.status = "Done";
-
-                oTasksModel.refresh(true);
-
-                MessageToast.show(
-                    "Task marked as completed"
-                );
-
-                this.getView()
-                    .getModel("detail")
-                    .setProperty(
-                        "/status",
-                        "Done"
-                    );
+            if (!oTask) {
+                return;
             }
+
+            oTask.status = "Done";
+
+            oTasksModel.refresh(true);
+
+            this.getView()
+                .getModel("detail")
+                .setProperty("/status", "Done");
+
+            MessageToast.show("Task marked as completed");
         },
 
         onDelete: function () {
+            MessageBox.confirm("Delete this task?", {
+                onClose: (sAction) => {
+                    if (sAction !== "OK") {
+                        return;
+                    }
 
-            MessageBox.confirm(
-                "Delete this task?",
-                {
-                    onClose: (sAction) => {
+                    const sTaskId = this.getView()
+                        .getModel("detail")
+                        .getProperty("/id");
 
-                        if (sAction !== "OK") {
-                            return;
-                        }
+                    const oTasksModel = this.getOwnerComponent()
+                        .getModel("tasks");
 
-                        const sTaskId =
-                            this.getView()
-                                .getModel("detail")
-                                .getProperty("/id");
+                    const aTasks = oTasksModel.getProperty("/tasks");
 
-                        const oTasksModel =
-                            this.getOwnerComponent()
-                                .getModel("tasks");
+                    const iIndex = aTasks.findIndex(function (oItem) {
+                        return oItem.id === sTaskId;
+                    });
 
-                        const aTasks =
-                            oTasksModel.getProperty("/tasks");
+                    if (iIndex > -1) {
+                        aTasks.splice(iIndex, 1);
 
-                        const iIndex =
-                            aTasks.findIndex(
-                                o => o.id === sTaskId
-                            );
+                        oTasksModel.refresh(true);
 
-                        if (iIndex > -1) {
+                        MessageToast.show("Task deleted");
 
-                            aTasks.splice(
-                                iIndex,
-                                1
-                            );
-
-                            oTasksModel.refresh(true);
-
-                            MessageToast.show(
-                                "Task deleted"
-                            );
-
-                            this.onBack();
-                        }
+                        this.onBack();
                     }
                 }
-            );
+            });
         },
 
         onSaveTask: function () {
+            const oDialogModel = this._oDialog.getModel("dialog");
 
-            const oDialogModel =
-                this._oDialog.getModel("dialog");
+            const sTaskId = oDialogModel.getProperty("/id");
 
-            const sTaskId =
-                oDialogModel.getProperty("/id");
+            const aTasks = this.getOwnerComponent()
+                .getModel("tasks")
+                .getProperty("/tasks");
 
-            const aTasks =
-                this.getOwnerComponent()
-                    .getModel("tasks")
-                    .getProperty("/tasks");
-
-            const oTask =
-                aTasks.find(
-                    o => o.id === sTaskId
-                );
+            const oTask = aTasks.find(function (oItem) {
+                return oItem.id === sTaskId;
+            });
 
             if (oTask) {
+                const iPriority = oDialogModel.getProperty("/priorityIndex");
 
-                const iPriority =
-                    oDialogModel.getProperty("/priorityIndex");
-
-                oTask.title =
-                    oDialogModel.getProperty("/title");
-
-                oTask.category =
-                    oDialogModel.getProperty("/category");
-
-                oTask.dueDate =
-                    oDialogModel.getProperty("/dueDate");
-
-                oTask.description =
-                    oDialogModel.getProperty("/description");
-
-                oTask.favorite =
-                    oDialogModel.getProperty("/favorite");
+                oTask.title = oDialogModel.getProperty("/title");
+                oTask.category = oDialogModel.getProperty("/category");
+                oTask.dueDate = oDialogModel.getProperty("/dueDate");
+                oTask.description = oDialogModel.getProperty("/description");
+                oTask.favorite = oDialogModel.getProperty("/favorite");
 
                 oTask.priority =
-                    iPriority === 0
-                        ? "Low"
-                        : iPriority === 1
-                            ? "Medium"
-                            : "High";
+                    iPriority === 0 ? "Low" :
+                    iPriority === 1 ? "Medium" : "High";
 
                 this.getOwnerComponent()
                     .getModel("tasks")
@@ -304,16 +217,13 @@ sap.ui.define([
                     .getModel("detail")
                     .setData(oTask);
 
-                MessageToast.show(
-                    "Task updated successfully"
-                );
+                MessageToast.show("Task updated successfully");
             }
 
             this._oDialog.close();
         },
 
         onCancelDialog: function () {
-
             if (this._oDialog) {
                 this._oDialog.close();
             }

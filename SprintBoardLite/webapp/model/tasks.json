@@ -119,6 +119,106 @@
       "dueDate": "2026-12-01",
       "description": "Verify access to development tools and repositories.",
       "favorite": false
-    }
+    },
+    {
+    "id": "T113",
+    "title": "Setup Development Environment",
+    "category": "Onboarding",
+    "priority": "High",
+    "status": "Open",
+    "dueDate": "2027-01-05",
+    "description": "Install and configure the required development tools and dependencies.",
+    "favorite": false
+  },
+  {
+    "id": "T114",
+    "title": "Review Project Requirements",
+    "category": "Planning",
+    "priority": "Medium",
+    "status": "In Progress",
+    "dueDate": "2027-01-07",
+    "description": "Understand project objectives, scope, and functional requirements.",
+    "favorite": true
+  },
+  {
+    "id": "T115",
+    "title": "Complete JavaScript Practice",
+    "category": "Learning",
+    "priority": "High",
+    "status": "Open",
+    "dueDate": "2027-01-08",
+    "description": "Practice JavaScript concepts, including promises, closures, and async operations.",
+    "favorite": false
+  },
+  {
+    "id": "T116",
+    "title": "Create Database Schema",
+    "category": "Planning",
+    "priority": "High",
+    "status": "In Progress",
+    "dueDate": "2027-01-10",
+    "description": "Design database tables, relationships, and constraints for the project.",
+    "favorite": true
+  },
+  {
+    "id": "T117",
+    "title": "Explore SAP Fiori Elements",
+    "category": "Learning",
+    "priority": "Medium",
+    "status": "Open",
+    "dueDate": "2027-01-12",
+    "description": "Learn SAP Fiori Elements and understand its application development approach.",
+    "favorite": false
+  },
+  {
+    "id": "T118",
+    "title": "Configure GitHub Repository",
+    "category": "Onboarding",
+    "priority": "Low",
+    "status": "Done",
+    "dueDate": "2027-01-03",
+    "description": "Create the project repository and configure branches and access permissions.",
+    "favorite": false
+  },
+  {
+    "id": "T119",
+    "title": "Develop REST API Endpoints",
+    "category": "Planning",
+    "priority": "High",
+    "status": "In Progress",
+    "dueDate": "2027-01-15",
+    "description": "Implement and test the required REST API endpoints for the application.",
+    "favorite": true
+  },
+  {
+    "id": "T120",
+    "title": "Practice OData Services",
+    "category": "Learning",
+    "priority": "Medium",
+    "status": "Open",
+    "dueDate": "2027-01-17",
+    "description": "Understand OData operations, service definitions, and CRUD functionality.",
+    "favorite": false
+  },
+  {
+    "id": "T121",
+    "title": "Perform Application Testing",
+    "category": "Planning",
+    "priority": "High",
+    "status": "Open",
+    "dueDate": "2027-01-20",
+    "description": "Test application functionality and identify potential defects.",
+    "favorite": false
+  },
+  {
+    "id": "T122",
+    "title": "Prepare Project Documentation",
+    "category": "Onboarding",
+    "priority": "Low",
+    "status": "Done",
+    "dueDate": "2027-01-22",
+    "description": "Document project setup instructions, features, and development guidelines.",
+    "favorite": true
+  }
   ]
 }

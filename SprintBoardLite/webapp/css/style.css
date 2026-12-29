@@ -94,32 +94,40 @@
     width: 3.5rem;
     height: 3.5rem;
     border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    box-sizing: border-box;
 }
 
-.statNumberBox.info   { background: #dbeafe; }
-.statNumberBox.warning { background: #fef3c7; }
-.statNumberBox.success { background: #dcfce7; }
+.statNumberBox > .sapMFlexItem {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100%;
+}
 
 .statNumber {
     font-size: 1.6rem !important;
     font-weight: 800 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
-.statLabel {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: #334155;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+.statNumberBox.info {
+    background: #dbeafe;
 }
 
-.statSub {
-    font-size: 0.8rem;
-    color: #94a3b8;
-    margin-top: 0.15rem;
+.statNumberBox.warning {
+    background: #fef3c7;
+}
+
+.statNumberBox.success {
+    background: #dcfce7;
 }
 
 /* ========== TASK CONTAINER ========== */

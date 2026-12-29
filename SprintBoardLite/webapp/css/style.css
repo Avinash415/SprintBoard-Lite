@@ -86,48 +86,63 @@
 }
 
 .statCardContent {
-    padding: 1.25rem 1.4rem;
-    gap: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 16px;
 }
 
 .statNumberBox {
-    width: 3.5rem;
-    height: 3.5rem;
-    border-radius: 12px;
+    width: 70px;
+    height: 70px;
+    min-width: 70px;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    border-radius: 14px;
+}
+
+.statNumberBox .statNumber {
+    width: 100%;
+    text-align: center;
+}
+
+.statNumberBox .sapMObjectNumberText {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.statNumberBox .sapMObjectNumber {
+    width: 100%;
+    text-align: center;
+}
+
+.statTextBox {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
 }
 
 .statNumberBox.info   { background: #dbeafe; }
 .statNumberBox.warning { background: #fef3c7; }
 .statNumberBox.success { background: #dcfce7; }
 
-.statNumber {
-    font-size: 1.6rem !important;
-    font-weight: 800 !important;
-}
-
-.statLabel {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: #334155;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-}
-
-.statSub {
-    font-size: 0.8rem;
-    color: #94a3b8;
-    margin-top: 0.15rem;
-}
 
 /* ========== TASK CONTAINER ========== */
 .taskContainer {
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 1.5rem 1.5rem !important;
+    box-sizing: border-box !important;
     background: #ffffff !important;
     border: 1px solid #e2e8f0 !important;
     border-radius: 14px !important;
-    margin: 0 1.5rem 1.5rem !important;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
     overflow: hidden;
 }
@@ -251,11 +266,12 @@
     color: #94a3b8;
 }
 
-/* ==========================================================
-   RESPONSIVE BREAKPOINTS
-   ========================================================== */
 
-/* Tablet & below */
+/* ==========================================
+   RESPONSIVE LAYOUT
+========================================== */
+
+/* Tablet and smaller screens */
 @media screen and (max-width: 1024px) {
     .statsRow {
         gap: 0.9rem;
@@ -266,8 +282,9 @@
     }
 }
 
-/* Small tablet / large phone */
+/* Mobile and tablet */
 @media screen and (max-width: 768px) {
+
     .appHeader {
         padding: 0.75rem 1rem;
     }
@@ -295,117 +312,15 @@
     }
 
     .taskContainer {
-        margin: 0 1rem 1.25rem !important;
-    }
-
-    .filterRow {
-        flex-direction: column;
-        align-items: stretch !important;
-    }
-
-    .searchField {
-        max-width: 100% !important;
-        width: 100% !important;
-    }
-
-    .filterControls {
-        width: 100%;
-        justify-content: flex-start;
-    }
-
-    .filterSelect {
-        flex: 1 1 auto;
-        min-width: 0 !important;
-    }
-
-    .tipBar {
-        margin: 0 1rem 1.5rem;
-    }
-}
-
-/* Mobile phones */
-@media screen and (max-width: 480px) {
-    .heroTitle {
-        font-size: 1.6rem !important;
-    }
-
-    .heroSubtitle {
-        font-size: 0.95rem;
-    }
-
-    .newTaskBtn {
-        width: 100%;
-    }
-
-    .actionBar {
-        justify-content: stretch !important;
-    }
-
-    .filterControls {
-        flex-direction: column;
-        width: 100%;
-    }
-
-    .filterSelect,
-    .filterBtn {
-        width: 100% !important;
-    }
-
-    .filterBtn {
-        justify-content: center;
-    }
-
-    .taskToolbar {
-        flex-wrap: wrap;
-        gap: 0.5rem;
-    }
-
-    .statCardContent {
-        padding: 1rem 1.15rem;
-    }
-}
-
-/* Very small phones */
-@media screen and (max-width: 360px) {
-    .appHeader {
-        padding: 0.65rem 0.75rem;
-    }
-
-    .headerTitle {
-        font-size: 1rem !important;
-    }
-
-    .heroSection {
-        margin: 1.25rem 0.75rem 0.25rem;
-    }
-
-    .statsRow,
-    .taskContainer,
-    .actionBar,
-    .tipBar {
-        margin-left: 0.75rem !important;
-        margin-right: 0.75rem !important;
-    }
-}
-
-
-/* ==========================================
-   MOBILE OVERVIEW - IMPROVED RESPONSIVE UI
-========================================== */
-
-@media screen and (max-width: 768px) {
-
-    /* Main task container */
-    .taskContainer {
         margin: 0 0.75rem 1rem !important;
         border-radius: 10px !important;
-        overflow: hidden;
     }
 
-    /* Task toolbar */
     .taskToolbar {
         padding: 0.75rem 0.85rem !important;
         min-height: 3.2rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
     }
 
     .sectionTitle {
@@ -416,22 +331,17 @@
         margin-left: 0.4rem !important;
     }
 
-    /* Filter section */
     .filterSection {
         padding: 0.85rem !important;
-        border-bottom: 1px solid #e2e8f0;
     }
 
-    /* Search and controls wrapper */
     .filterRow {
-        display: flex !important;
         flex-direction: column !important;
         align-items: stretch !important;
         width: 100%;
         gap: 0.75rem !important;
     }
 
-    /* Search bar */
     .searchField {
         width: 100% !important;
         max-width: none !important;
@@ -443,14 +353,13 @@
         border-radius: 7px !important;
     }
 
-    /* Sort / Filter / Refresh */
     .filterControls {
+        width: 100% !important;
         display: flex !important;
         flex-direction: row !important;
         flex-wrap: nowrap !important;
         align-items: center !important;
         justify-content: flex-end !important;
-        width: 100% !important;
         gap: 0.5rem !important;
     }
 
@@ -473,7 +382,6 @@
         border-radius: 8px !important;
     }
 
-    /* Table */
     .taskTable {
         width: 100% !important;
         margin: 0 !important;
@@ -488,6 +396,10 @@
         vertical-align: top !important;
     }
 
+    .taskTable .sapMLIB {
+        min-height: auto !important;
+    }
+
     .taskTitleCell {
         font-size: 0.88rem !important;
         font-weight: 700 !important;
@@ -497,22 +409,13 @@
         font-size: 0.8rem !important;
     }
 
-    /* Task row spacing */
-    .taskTable .sapMLIB {
-        min-height: auto !important;
-    }
-
-    /* Footer tip */
     .tipBar {
         margin: 0 0.85rem 1rem !important;
         font-size: 0.78rem;
     }
 }
 
-/* ==========================================
-   SMALL MOBILE - 480px
-========================================== */
-
+/* Small mobile phones */
 @media screen and (max-width: 480px) {
 
     .appHeader {
@@ -543,7 +446,6 @@
         width: 100% !important;
     }
 
-    /* Compact statistics */
     .statsRow {
         margin: 0 0.85rem 1rem;
         gap: 0.65rem;
@@ -562,7 +464,6 @@
         font-size: 1.3rem !important;
     }
 
-    /* Task container */
     .taskContainer {
         margin: 0 0.65rem 1rem !important;
         border-radius: 9px !important;
@@ -572,7 +473,6 @@
         padding: 0.7rem 0.75rem !important;
     }
 
-    /* Filter area */
     .filterSection {
         padding: 0.75rem !important;
     }
@@ -591,7 +491,6 @@
         min-width: 2.5rem !important;
     }
 
-    /* Table compact spacing */
     .taskTable .sapMListTblHeaderCell {
         padding: 0.65rem 0.75rem !important;
     }
@@ -608,20 +507,33 @@
     .statusPill {
         font-size: 0.75rem !important;
     }
-
-    .tipBar {
-        margin: 0 0.85rem 1rem !important;
-    }
 }
 
-/* ==========================================
-   EXTRA SMALL DEVICES - 360px
-========================================== */
-
+/* Extra small phones */
 @media screen and (max-width: 360px) {
 
-    .taskContainer {
-        margin: 0 0.5rem 0.85rem !important;
+    .appHeader {
+        padding: 0.65rem 0.75rem;
+    }
+
+    .headerTitle {
+        font-size: 1rem !important;
+    }
+
+    .heroSection {
+        margin: 1.25rem 0.75rem 0.25rem;
+    }
+
+    .heroTitle {
+        font-size: 1.35rem !important;
+    }
+
+    .statsRow,
+    .taskContainer,
+    .actionBar,
+    .tipBar {
+        margin-left: 0.5rem !important;
+        margin-right: 0.5rem !important;
     }
 
     .filterSection {
@@ -642,17 +554,53 @@
         min-width: 2.35rem !important;
     }
 
-    .heroTitle {
-        font-size: 1.35rem !important;
-    }
-
     .statCardContent {
         padding: 0.75rem;
     }
 }
 
 
+/* ==========================================
+   MOBILE TASK ROW REFINEMENT
+========================================== */
 
+@media screen and (max-width: 480px) {
+
+    /* Compact task rows */
+    .taskTable .sapMLIB {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    /* Task title */
+    .taskTable .taskTitleCell {
+        font-size: 0.88rem !important;
+        line-height: 1.35 !important;
+    }
+
+    /* Pop-in cell content */
+    .taskTable .sapMListTblSubCnt {
+        padding-top: 0.15rem !important;
+        padding-bottom: 0.35rem !important;
+    }
+
+    .taskTable .sapMListTblSubCntRow {
+        padding-top: 0.2rem !important;
+        padding-bottom: 0.2rem !important;
+    }
+
+    /* Compact labels and values */
+    .taskTable .sapMListTblSubCntVal,
+    .taskTable .sapMListTblSubCntRow > .sapMText {
+        line-height: 1.3 !important;
+    }
+
+    /* Keep task title and navigation arrow aligned */
+    .taskTable .sapMListTblCell {
+        vertical-align: middle !important;
+    }
+
+}
 
 /* ==========================================
    TASK DIALOG - BASE DESIGN
@@ -823,65 +771,40 @@
     }
 }
 
+
 /* ==========================================
-   MOBILE - 600px
+   RESPONSIVE TASK DIALOG
 ========================================== */
 
+/* Tablet */
+@media screen and (max-width: 768px) {
+
+    .dialogContent {
+        padding: 0.65rem 1.1rem 0.9rem;
+    }
+
+}
+
+/* Mobile */
 @media screen and (max-width: 600px) {
 
-    /* Dialog dimensions */
-
-    .taskDialog {
-        width: calc(100vw - 24px) !important;
-        max-width: calc(100vw - 24px) !important;
-        max-height: calc(100dvh - 24px) !important;
-        height: auto !important;
-        margin: 12px !important;
-        box-sizing: border-box;
-    }
-
-    .taskDialog .sapMDialogSection {
-        max-height: calc(100dvh - 24px) !important;
-        height: auto !important;
-        display: flex !important;
-        flex-direction: column !important;
-    }
-
-    /* Header */
-
+    /* Dialog header */
     .taskDialog .sapMDialogTitle {
         font-size: 1.1rem !important;
         padding: 0.85rem 1rem 0.65rem !important;
     }
 
-    /* Scrollable form */
-
-    .taskDialog .sapMDialogScroll {
-        min-height: 0 !important;
-        overflow-y: auto !important;
-        flex: 1 1 auto !important;
-    }
-
-    .taskDialog .sapMDialogScrollCont {
-        max-height: calc(100dvh - 145px) !important;
-        overflow-y: auto !important;
-        padding: 0 !important;
-        height: auto !important;
-    }
-
-    /* Compact content */
-
+    /* Form content */
     .dialogContent {
-        padding: 0.45rem 1rem 0.75rem;
+        padding: 0.65rem 1rem 0.85rem;
         gap: 0;
     }
 
-    /* Single column */
-
+    /* Category and Due Date: vertical layout */
     .dialogRow {
         flex-direction: column !important;
         gap: 0 !important;
-        margin-bottom: 0 !important;
+        margin-bottom: 0;
     }
 
     .dialogField.half {
@@ -890,20 +813,14 @@
     }
 
     /* Labels */
-
     .dialogLabel {
         font-size: 0.74rem !important;
         margin-bottom: 0.25rem !important;
     }
 
     /* Input spacing */
-
     .dialogInput {
         margin-bottom: 0.7rem !important;
-    }
-
-    .dialogTextArea {
-        margin-bottom: 0.65rem !important;
     }
 
     .dialogTextArea textarea {
@@ -911,32 +828,29 @@
     }
 
     /* Priority */
-
     .priorityGroup {
         margin-bottom: 0.75rem;
     }
 
     .priorityRadioGroup {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: wrap !important;
-        gap: 0.4rem;
+        width: 100%;
     }
 
     .priorityRadioGroup .sapMRb {
-        margin-right: 0.25rem !important;
-        margin-bottom: 0 !important;
+        margin-right: 0.35rem !important;
+    }
+
+    .priorityRadioGroup .sapMRbBLabel {
+        font-size: 0.82rem !important;
     }
 
     /* Favorite */
-
     .favoriteRow {
         margin-top: 0.1rem;
         padding-top: 0.65rem;
     }
 
-    /* Footer */
-
+    /* Footer buttons */
     .taskDialog .sapMDialogFooter .sapMBar {
         padding: 0.4rem 0.65rem !important;
     }
@@ -946,45 +860,31 @@
     }
 }
 
-/* ==========================================
-   EXTRA SMALL PHONES
-========================================== */
-
+/* Extra small phones */
 @media screen and (max-width: 390px) {
 
-    .taskDialog {
-        width: calc(100vw - 16px) !important;
-        max-width: calc(100vw - 16px) !important;
-        margin: 8px !important;
-    }
-
-    .taskDialog .sapMDialogTitle {
-        font-size: 1.05rem !important;
-        padding: 0.75rem 0.9rem 0.55rem !important;
-    }
-
     .dialogContent {
-        padding: 0.4rem 0.85rem 0.65rem;
+        padding-left: 0.85rem;
+        padding-right: 0.85rem;
+    }
+
+    .dialogLabel {
+        font-size: 0.72rem !important;
     }
 
     .dialogInput {
         margin-bottom: 0.6rem !important;
     }
 
-    .priorityRadioGroup {
-        gap: 0.2rem;
-    }
-
     .priorityRadioGroup .sapMRbBLabel {
-        font-size: 0.8rem !important;
+        font-size: 0.78rem !important;
     }
 
     .taskDialog .sapMDialogFooter .sapMBar {
         padding: 0.35rem 0.5rem !important;
     }
+
 }
-
-
 
 /* =====================================
    PAGE
@@ -1488,3 +1388,13 @@
     background: #fecaca !important;
 }
 
+.sapMPage > section.sapMPageEnableScrolling {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+.sapMPage > section.sapMPageEnableScrolling::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}

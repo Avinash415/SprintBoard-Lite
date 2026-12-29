@@ -92,47 +92,36 @@
 }
 
 .statNumberBox {
-    width: 70px;
-    height: 70px;
-    min-width: 70px;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
-    box-sizing: border-box;
-    border-radius: 14px;
-}
-
-.statNumberBox .statNumber {
-    width: 100%;
-    text-align: center;
-}
-
-.statNumberBox .sapMObjectNumberText {
-    display: inline-block;
-    width: 100%;
-    text-align: center;
-    font-size: 1.65rem;
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-.statNumberBox .sapMObjectNumber {
-    width: 100%;
-    text-align: center;
-}
-
-.statTextBox {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 4px;
 }
 
 .statNumberBox.info   { background: #dbeafe; }
 .statNumberBox.warning { background: #fef3c7; }
 .statNumberBox.success { background: #dcfce7; }
 
+.statNumber {
+    font-size: 1.6rem !important;
+    font-weight: 800 !important;
+}
+
+.statLabel {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #334155;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.statSub {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-top: 0.15rem;
+}
 
 /* ========== TASK CONTAINER ========== */
 .taskContainer {

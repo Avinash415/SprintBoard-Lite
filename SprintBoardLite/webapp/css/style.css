@@ -75,6 +75,7 @@
     gap: 1.1rem;
 }
 
+/* Statistics Card */
 .statCard {
     flex: 1 1 220px;
     min-width: 220px;
@@ -84,7 +85,6 @@
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
     overflow: hidden;
 }
-
 .statCardContent {
     display: flex;
     align-items: center;
@@ -94,21 +94,59 @@
 .statNumberBox {
     width: 3.5rem;
     height: 3.5rem;
+    min-width: 3.5rem;
+    min-height: 3.5rem;
     border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box;
 }
 
-.statNumberBox.info   { background: #dbeafe; }
-.statNumberBox.warning { background: #fef3c7; }
-.statNumberBox.success { background: #dcfce7; }
+/* Center SAPUI5 Flex Item */
+.statNumberBox > .sapMFlexItem {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100%;
+}
 
-.statNumber {
+.statNumberBox.info {
+    background: #dbeafe;
+}
+
+.statNumberBox.warning {
+    background: #fef3c7;
+}
+
+.statNumberBox.success {
+    background: #dcfce7;
+}
+
+.statNumberBox .statNumber {
     font-size: 1.6rem !important;
     font-weight: 800 !important;
+
+    display: block !important;
+    width: 100% !important;
+
+    text-align: center !important;
+    line-height: 1 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
+.statNumberBox .sapMObjectNumberText {
+    display: inline-block;
+    line-height: 1 !important;
+    text-align: center !important;
+}
 .statLabel {
     font-size: 0.8rem;
     font-weight: 700;

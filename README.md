@@ -73,41 +73,44 @@ The application uses SAPUI5 XML Views, JavaScript Controllers and JSONModel for 
 ## Project Structure
 
 ```text
-SprintBoard-Lite/
-│
-├── SprintBoardLite/
-│   │
-│   ├── webapp/
-│   │   ├── controller/
-│   │   │   ├── Detail.controller.js
-│   │   │   └── Overview.controller.js
-│   │   │
-│   │   ├── css/
-│   │   │   └── style.css
-│   │   │
-│   │   ├── fragment/
-│   │   │   └── TaskEditor.fragment.xml
-│   │   │
-│   │   ├── i18n/
-│   │   │
-│   │   ├── model/
-│   │   │   ├── formatter.js
-│   │   │   ├── models.js
-│   │   │   └── tasks.json
-│   │   │
-│   │   └── view/
-│   │       ├── App.view.xml
-│   │       ├── Overview.view.xml
-│   │       └── Detail.view.xml
-│   │
-│   ├── eslint.config.mjs
-│   ├── package.json
-│   └── ui5.yaml
-│
-├── mta.yaml
-├── package.json
-├── package-lock.json
-└── README.md
+SprintBoardLite/
+   ├── webapp/
+   │   ├── controller/
+   │   │   ├── Detail.controller.js
+   │   │   └── Overview.controller.js
+   │   │
+   │   |── css/
+   │   │   └── style.css
+   │   │
+   │   ├── fragment/
+   │   │   ├── overview/
+   │   │   │   ├── AppHeader.fragment.xml
+   │   │   │   ├── FooterTip.fragment.xml
+   │   │   │   ├── TaskManagement.fragment.xml
+   │   │   │   └── TaskStatistics.fragment.xml
+   │   │   └── TaskEditor.fragment.xml
+   │   │
+   │   ├── i18n/
+   │   ├── model/
+   │   │   ├── formatter.js
+   │   │   ├── models.js
+   │   │   └── tasks.json
+   │   │
+   │   │── service/
+   │   │   └── TaskService.js
+   │   │
+   │   ├── view/
+   │   │   ├── App.view.xml
+   │   │   ├── Detail.view.xml
+   │   │   └── Overview.view.xml
+   │   │
+   │   ├── Component.js
+   │   ├── index.html
+   │   └── manifest.json
+   │
+   ├── eslint.config.mjs
+   ├── package.json
+   └── ui5.yaml
 ```
 
 ## Task Data Structure
